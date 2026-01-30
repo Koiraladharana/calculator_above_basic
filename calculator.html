@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Calculator above basic</h1>
+    <script>
+    // Calculator above basic functions
+      function basic_calculator(num1, num2, operator) {
+        let result;
+        if (operator === "+") {
+          return (result = num1 + num2);
+        } 
+        else if (operator === "-") {
+          return (result = num1 - num2);
+        } 
+        else if (operator === "*") {
+          return (result = num1 * num2);
+        } 
+        else if (operator === "/") {
+          if (num2 === 0) {
+            return (result ="Number two can not be zero. please enter valid number");
+          } else {
+            return (result = num1 / num2);
+          }
+        } else if (operator === "%") {
+          if (num2 === 0) {
+            return (result = "Number two can not be zero. please enter valid number");
+          } else {
+            return (result = num1 / num2);
+          }
+        } else {
+          return (result = "Enter valid Operator");
+        }
+      }
+      console.log("The Sum of 10 and 20 is",basic_calculator(10, 20,'+'));
+
+      let mul = basic_calculator(2,2,'*');
+      console.log("The Multiply of 2 and 2 is",mul);
+
+      //power
+      function power(a ,b){
+        let pw =1;
+        for(i=0; i < b ; i++){
+            pw= basic_calculator(pw , a , '*');
+        }
+        return pw;
+      }
+      let pw= power(4, 5);
+      console.log("The Power of 4^4 is",pw);
+    
+      //average
+      function average(c , d){
+        let add = basic_calculator(c , d , '+');
+        return result=(add)/2;
+      }
+      let avg=average(80,10);
+      console.log("The Average of 50 and 10 is",avg);
+
+      //Factorial
+      function factorial(e){
+        let fact=1;
+        for(i=e; i>0; i--){
+          if(e === 0){
+            return 1;
+          }
+          else{
+            fact = fact * i;
+          }
+        }
+        return fact;
+      }
+      console.log("The factorial of 0! is",factorial(0));
+
+    </script>
+  </body>
+</html>
